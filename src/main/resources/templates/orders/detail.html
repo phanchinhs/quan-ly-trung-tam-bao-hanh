@@ -243,16 +243,18 @@
                 </div>
             </form>
             <script th:inline="javascript">
+                var rawParts = /*[[${parts}]]*/ [];
+                var parts = {};
+                if (Array.isArray(rawParts)) {
+                    rawParts.forEach(function (p) {
+                        parts[p.id] = { name: p.name, price: p.unitPrice, stock: p.quantityInStock, code: p.code };
+                    });
+                }
                 function onPartSelected() {
                     var select = document.getElementById('itemPart');
                     var hint = document.getElementById('partStockHint');
                     var nameInput = document.getElementById('itemName');
                     var priceInput = document.getElementById('itemPrice');
-                    var parts = {
-                        <th:block th:each="p, st : ${parts}">
-                            [[${p.id}]]: { name: [[${p.name}]], price: [[${p.unitPrice}]], stock: [[${p.quantityInStock}]], code: [[${p.code}]]}<th:block th:if="${!st.last}">, </th:block>
-                        </th:block>
-                    };
                     var part = parts[select.value];
                     if (part) {
                         nameInput.value = part.name;

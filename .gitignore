@@ -25,3 +25,5 @@ Desktop.ini
 
 # Env / secrets (nếu sau này tách config riêng)
 .env
+file word/
+data/

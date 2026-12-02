@@ -4,6 +4,7 @@ import com.example.btl.entity.Customer;
 import com.example.btl.entity.RepairOrder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -20,7 +21,7 @@ public class EmailService {
     private final String from;
     private final boolean enabled;
 
-    public EmailService(JavaMailSender mailSender,
+    public EmailService(@Autowired(required = false) JavaMailSender mailSender,
                         @Value("${app.email.from:no-reply@localhost}") String from,
                         @Value("${app.email.enabled:false}") boolean enabled) {
         this.mailSender = mailSender;
@@ -29,7 +30,7 @@ public class EmailService {
     }
 
     public void sendStatusUpdate(RepairOrder order) {
-        if (!enabled) {
+        if (!enabled || mailSender == null) {
             log.info("[email-disabled] ({} -> {}) {}", order.getCode(), order.getStatus().getLabel(),
                     emailText(order));
             return;
