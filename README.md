@@ -149,7 +149,7 @@ erDiagram
 - **DevOps & Testing:** Multi-stage `Dockerfile`, `docker-compose.yml`, `render.yaml` (1-click Cloud Blueprint), GitHub Actions CI (`ci.yml`), JUnit 5 + Spring `MockMvc`.
 - **Ứng dụng AI trong phát triển (AI-Assisted Engineering):**
   - Tự thiết kế kiến trúc phân tầng, luồng nghiệp vụ, cơ chế mã hóa `AES-GCM + phone_hash` và ràng buộc tồn kho.
-  - Sử dụng **Claude & GitHub Copilot** để tăng tốc viết kiểm thử tự động (`BtlCenterApplicationTests`, `SecurityAndWorkflowServiceTests`), sinh dữ liệu kiểm thử hiệu năng 5 năm (`btl_center.sql`) và rà soát lỗi trước khi commit.
+  - Sử dụng **Google Gemini & Antigravity** để tăng tốc viết kiểm thử tự động (`BtlCenterApplicationTests`, `SecurityAndWorkflowServiceTests`), sinh dữ liệu kiểm thử hiệu năng 5 năm (`btl_center.sql`) và rà soát lỗi trước khi commit.
 
 ---
 
